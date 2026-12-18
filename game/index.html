@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a three-lane card duel</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true">▲</div>
+      <div>
+        <h1 id="game-title">EMBERFALL DUEL</h1>
+        <p id="game-subtitle">Three lanes. Four suits. One burning map.</p>
+      </div>
+    </div>
+    <div id="scoreboard" aria-label="Score and life totals">
+      <div class="score-side score-you">
+        <span class="score-name">YOU</span>
+        <span class="score-hp" id="you-hp">30</span>
+        <span class="score-heart" aria-hidden="true">♥</span>
+      </div>
+      <div id="round-box">
+        <span id="round-label">ROUND 1 / 8</span>
+        <span id="round-pips" aria-hidden="true"></span>
+        <span id="phase-label">Your move</span>
+      </div>
+      <div class="score-side score-foe">
+        <span class="score-heart" aria-hidden="true">♥</span>
+        <span class="score-hp" id="foe-hp">30</span>
+        <span class="score-name">MIRA</span>
+      </div>
+    </div>
+    <div id="top-actions">
+      <button id="btn-sound" type="button" title="Toggle sound (M)">♪ Sound</button>
+      <button id="btn-help" type="button" title="How to play (H)">? Rules</button>
+      <button id="btn-new" type="button" title="Start a new duel (N)">↻ New duel</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="playfield">
+      <div id="foe-row" class="duelist-row">
+        <div class="portrait portrait-foe" id="foe-portrait">
+          <div class="portrait-face" aria-hidden="true">◉</div>
+          <div class="portrait-text">
+            <strong>MIRA</strong>
+            <span>the Cartographer</span>
+            <div class="hpbar"><i id="foe-hpbar"></i></div>
+            <span class="deck-count" id="foe-deck">Deck 19 · Hand 5</span>
+          </div>
+        </div>
+        <div id="foe-hand" class="hand hand-foe" aria-label="Opponent hand, face up"></div>
+        <div id="foe-intent" class="intent-box">
+          <span class="intent-title">MIRA'S INTENT</span>
+          <p id="intent-text">She studies your lanes…</p>
+          <span id="foe-mana" class="mana-line"></span>
+        </div>
+      </div>
+
+      <div id="lanes" aria-label="Three battle lanes"></div>
+
+      <div id="you-row" class="duelist-row">
+        <div class="portrait portrait-you" id="you-portrait">
+          <div class="portrait-face" aria-hidden="true">✦</div>
+          <div class="portrait-text">
+            <strong>YOU</strong>
+            <span>the Ember Runner</span>
+            <div class="hpbar hpbar-you"><i id="you-hpbar"></i></div>
+            <span class="deck-count" id="you-deck">Deck 19 · Hand 5</span>
+          </div>
+        </div>
+        <div id="you-hand" class="hand hand-you" aria-label="Your hand"></div>
+        <div id="mana-box" class="intent-box">
+          <span class="intent-title">YOUR MANA</span>
+          <p id="mana-gems" aria-label="Mana gems"></p>
+          <span id="mana-text" class="mana-line">3 / 3 — click a card, then a lane</span>
+        </div>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <div id="combo-box">
+        <span id="combo-title">SUIT COMBO</span>
+        <p id="combo-text">Neighbouring allies of one suit strike at +2.</p>
+        <div id="combo-meter"><i id="combo-fill"></i></div>
+      </div>
+      <button id="btn-end" type="button">END TURN ⚔<span>Space — Mira plays, then lanes clash</span></button>
+      <div id="legend">
+        <h2>Suit wheel · +2 damage</h2>
+        <ul>
+          <li><b class="suit-ember">▲ Ember</b> burns <b class="suit-thorn">◆ Thorn</b></li>
+          <li><b class="suit-thorn">◆ Thorn</b> chokes <b class="suit-tide">● Tide</b></li>
+          <li><b class="suit-tide">● Tide</b> drowns <b class="suit-ember">▲ Ember</b></li>
+          <li><b class="suit-star">★ Star</b> is wild: +1 against every suit</li>
+        </ul>
+        <p class="legend-keys">Keys: <kbd>1</kbd>–<kbd>7</kbd> pick card · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> lane · <kbd>Space</kbd> end turn</p>
+      </div>
+      <div id="log-box">
+        <h2>Battle log</h2>
+        <ol id="battle-log"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <div id="banner" class="hidden" role="status"></div>
+  <div id="floaters" aria-hidden="true"></div>
+
+  <section id="overlay" class="hidden" aria-modal="true" role="dialog">
+    <div id="overlay-card">
+      <div id="overlay-suits" aria-hidden="true"><span class="suit-ember">▲</span><span class="suit-tide">●</span><span class="suit-thorn">◆</span><span class="suit-star">★</span></div>
+      <h2 id="overlay-title">EMBERFALL DUEL</h2>
+      <p id="overlay-tagline">Out-map Mira across three lanes before the eighth bell.</p>
+      <div id="overlay-body"></div>
+      <div id="overlay-actions">
+        <button id="btn-start" type="button">▶ START DUEL</button>
+        <button id="btn-demo" type="button">⚔ Demo board (round 5)</button>
+      </div>
+      <p id="overlay-foot">Mouse or keyboard · 8 rounds · 30 life each · no two duels alike</p>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
