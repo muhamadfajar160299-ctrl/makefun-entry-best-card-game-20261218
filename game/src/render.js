@@ -16,7 +16,7 @@ export function cardElement(card, options) {
   node.innerHTML =
     `<span class="cost" title="Mana cost">${card.cost}</span>` +
     `<span class="suit-tag" title="${SUITS[card.suit].name} suit">${SUITS[card.suit].glyph}</span>` +
-    `<div class="art" aria-hidden="true">${card.glyph}</div>` +
+    `<div class="art" aria-hidden="true" style="background-image:url('art/${card.name.toLowerCase().replace(/ /g, "-")}.jpg')"></div>` +
     `<div class="cname">${card.name}</div>` +
     `<div class="ability">${abilityText(card.ability)}</div>` +
     `<span class="power${hurt ? " hurt" : ""}" title="Power / health">${card.health}</span>` +

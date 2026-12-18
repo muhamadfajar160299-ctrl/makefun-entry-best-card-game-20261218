@@ -280,3 +280,155 @@ kbd { background: #2c5f46; border: 1px solid var(--line); border-bottom-width: 3
   .hand-you .card { width: 104px; height: 146px; }
   #sidebar { width: 208px; } #game-title { font-size: 21px; }
 }
+
+/* ---------- realistic pass: painted art, wood, leather, gold foil ---------- */
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(1200px 620px at 50% -10%, rgba(255, 150, 60, .38), transparent 62%),
+    radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.72) 100%),
+    linear-gradient(rgba(10, 6, 3, .78), rgba(10, 6, 3, .88)),
+    url("../art/nova-dragon.jpg") center 30% / cover no-repeat,
+    repeating-linear-gradient(90deg, #2a170b 0 118px, #1d0f06 118px 122px),
+    #1d0f06;
+}
+#topbar, .portrait, .intent-box, #combo-box, #legend, #log-box {
+  background:
+    linear-gradient(165deg, rgba(58, 36, 18, .92), rgba(24, 14, 7, .94)),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 2px, transparent 2px 5px);
+  border: 1px solid rgba(212, 160, 60, .65);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 150, .35), inset 0 0 26px rgba(0,0,0,.55), 0 10px 28px rgba(0,0,0,.6);
+  backdrop-filter: blur(2px);
+}
+#game-title, #overlay-title, .portrait-text strong, #round-label,
+#combo-title, #legend h2, #log-box h2, .intent-title, .lane-name {
+  font-family: Georgia, "Times New Roman", serif;
+  text-shadow: 0 1px 0 #000, 0 2px 3px rgba(0,0,0,.8), 0 0 18px rgba(255,170,60,.35);
+}
+#game-title {
+  background: linear-gradient(#fff3c4, #f2b63c 55%, #9a6414);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.85));
+}
+#top-actions button, #btn-demo {
+  background: linear-gradient(#6b4423, #3d2412 55%, #2a170b);
+  border: 1px solid rgba(212,160,60,.7); color: #ffe9b0;
+  box-shadow: inset 0 1px 0 rgba(255,220,150,.4), 0 4px 10px rgba(0,0,0,.55);
+}
+.portrait-face {
+  color: transparent; font-size: 0;
+  border: 3px solid #d4a03c;
+  box-shadow: 0 0 0 2px #4a2c0c, 0 6px 16px rgba(0,0,0,.7), inset 0 0 18px rgba(0,0,0,.45);
+}
+.portrait-foe .portrait-face { background: url("../art/moon-oracle.jpg") center 18% / cover; }
+.portrait-you .portrait-face { background: url("../art/comet-page.jpg") center 22% / cover; }
+.hpbar { background: rgba(0,0,0,.65); border: 1px solid rgba(212,160,60,.5); box-shadow: inset 0 2px 4px rgba(0,0,0,.8); }
+
+/* cards: full painted art window, parchment body, foil frame */
+.card {
+  border: 3px solid #b8862e; border-radius: 11px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255,252,238,.9), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(120,84,30,.06) 0 2px, transparent 2px 6px),
+    linear-gradient(168deg, #f7e7c3, #ecd3a0 58%, #d9b878);
+  box-shadow:
+    inset 0 0 0 2px rgba(74,44,12,.85), inset 0 0 0 4px rgba(255,226,160,.75),
+    inset 0 -14px 22px rgba(101,64,18,.35),
+    0 12px 24px rgba(0,0,0,.68), 0 3px 6px rgba(0,0,0,.6);
+}
+.card::before { height: 54%; opacity: 1; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.20), transparent 32%, transparent 72%, rgba(20,10,2,.42)) !important; }
+.card::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,246,214,.28) 46%, transparent 62%);
+}
+.card .art {
+  height: 54%; flex: none;
+  background-size: cover; background-position: center 26%;
+  border-bottom: 2px solid #b8862e;
+  box-shadow: inset 0 -18px 24px rgba(0,0,0,.5), inset 0 10px 18px rgba(0,0,0,.35);
+}
+.card.suit-ember-card { border-color: #c2542e; }
+.card.suit-tide-card { border-color: #3e7fa8; }
+.card.suit-thorn-card { border-color: #5d8a3c; }
+.card.suit-star-card { border-color: #c9a227; }
+.card .cname {
+  font-family: Georgia, serif; color: #2e1c07; padding-top: 4px;
+  text-shadow: 0 1px 0 rgba(255,250,230,.9);
+}
+.card .ability { color: #5a3d14; font-style: italic; }
+.card .cost {
+  background: radial-gradient(circle at 32% 26%, #eaf9ff, #57c8ff 34%, #1168b8 72%, #073a6b);
+  border: 2px solid #d9b45c;
+  box-shadow: 0 3px 8px rgba(0,0,0,.65), inset 0 -4px 7px rgba(0,20,50,.55), 0 0 12px rgba(87,200,255,.55);
+}
+.card .power {
+  background: radial-gradient(circle at 50% 22%, #7a4d18, #3d2412 72%);
+  border: 2px solid #d9b45c; color: #ffd968;
+  box-shadow: 0 3px 8px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,230,170,.6);
+}
+.card .suit-tag { text-shadow: 0 1px 4px #000, 0 0 10px rgba(0,0,0,.9); }
+.hand-you .card:hover { transform: translateY(-14px) scale(1.06) rotate(-.6deg);
+  box-shadow: inset 0 0 0 2px rgba(74,44,12,.85), 0 22px 38px rgba(0,0,0,.75), 0 0 26px rgba(242,182,60,.45); }
+.hand-you .card.selected { box-shadow: 0 0 0 3px #ffd968, 0 0 34px rgba(255,190,60,.85), 0 24px 40px rgba(0,0,0,.8); }
+
+/* lanes: aged map parchment over dark wood */
+.lane {
+  border: 2px solid rgba(212,160,60,.55);
+  background:
+    radial-gradient(460px 210px at 50% 46%, rgba(255,196,96,.20), transparent 72%),
+    repeating-linear-gradient(0deg, rgba(255,230,180,.028) 0 2px, transparent 2px 7px),
+    linear-gradient(172deg, rgba(66,44,20,.88), rgba(30,19,9,.92));
+  box-shadow: inset 0 0 44px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,220,150,.28), 0 12px 28px rgba(0,0,0,.55);
+}
+.slot-empty {
+  border: 2px dashed rgba(255,220,160,.4); color: rgba(255,233,190,.6);
+  background: radial-gradient(circle at 50% 42%, rgba(255,210,130,.12), rgba(0,0,0,.32));
+  box-shadow: inset 0 0 26px rgba(0,0,0,.6);
+}
+.clash-badge { border-color: #d9b45c; box-shadow: 0 5px 14px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,230,170,.55); }
+#btn-end {
+  background: linear-gradient(#e86a2e, #a52c14 58%, #6b1a08);
+  border-color: #e8c26a;
+  box-shadow: 0 10px 26px rgba(165,44,20,.6), inset 0 1px 0 rgba(255,235,190,.75), inset 0 -8px 16px rgba(60,10,2,.55);
+}
+kbd { background: linear-gradient(#6b4423, #3d2412); border-color: rgba(212,160,60,.6); color: #ffe9b0; }
+
+/* overlay: dragon painting behind smoked glass */
+#overlay { background: radial-gradient(860px 560px at 50% 42%, rgba(255,140,50,.30), rgba(5,3,2,.86) 72%); }
+#overlay-card {
+  background:
+    linear-gradient(rgba(16,9,4,.82), rgba(16,9,4,.9)),
+    url("../art/nova-dragon.jpg") center 34% / cover;
+  border: 3px solid #d4a03c;
+  box-shadow: 0 0 0 5px rgba(58,36,18,.95), 0 0 0 7px rgba(212,160,60,.75), 0 34px 90px rgba(0,0,0,.85);
+}
+.howto div { background: rgba(24,14,7,.78); border-color: rgba(212,160,60,.55);
+  box-shadow: inset 0 1px 0 rgba(255,220,150,.25); }
+#btn-start { background: linear-gradient(#e86a2e, #a52c14 58%, #6b1a08); border-color: #e8c26a; }
+#banner { background: linear-gradient(#a52c14, #571505); border-color: #e8c26a; font-family: Georgia, serif; }
+
+/* realistic pass fixes: legibility + lane paintings */
+#game-title { text-shadow: none; }
+.card::before { height: 47%; }
+.card .art { height: 47%; filter: brightness(1.14) saturate(1.18); background-position: center 30%; }
+.card .cname { padding-top: 3px; }
+.card .ability { padding: 1px 30px 0 6px; }
+.hand-you .card .ability { font-size: 11px; }
+.hand-foe .card .ability { font-size: 9.5px; padding-right: 24px; }
+.slot .card .ability { font-size: 10.5px; padding-right: 26px; }
+.lane:nth-child(1) {
+  background:
+    linear-gradient(rgba(20,12,5,.86), rgba(20,12,5,.9)),
+    url("../art/twin-comets.jpg") center 30% / cover;
+}
+.lane:nth-child(2) {
+  background:
+    linear-gradient(rgba(8,20,18,.84), rgba(8,20,18,.9)),
+    url("../art/wave-dancer.jpg") center 30% / cover;
+}
+.lane:nth-child(3) {
+  background:
+    linear-gradient(rgba(12,22,8,.84), rgba(12,22,8,.9)),
+    url("../art/elder-treant.jpg") center 26% / cover;
+}
